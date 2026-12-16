@@ -1,6 +1,9 @@
 name: Oro testai
-on: push
-
+on:
+  push:
+  # TODO: pridėk įvykį, kad patikros pasileistų ir per PR
+  pull_request:
+ 
 jobs:
   testai:
     runs-on: ubuntu-latest
@@ -9,3 +12,18 @@ jobs:
       - name: Paleisti testą
         run: ./oras-testas.sh
         working-directory: failai
+ 
+  ribu-testai:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: paleisti ribu testa
+      # TODO: paleisk ./ribu-testas.sh iš aplanko failai
+        run: ./ribu-testas.sh
+        working-directory: failai
+  diegimas:
+    needs: [testai, ribu-testai]
+    runs-on: ubuntu-latest
+    steps:
+      - name: diegimas
+        run: echo "idiegta"
