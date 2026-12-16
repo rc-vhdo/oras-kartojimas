@@ -25,4 +25,5 @@ jobs:
     needs: [testai, ribu-testai]
     runs-on: ubuntu-latest
     steps:
+      - name: diegimas
         run: echo "idiegta"
